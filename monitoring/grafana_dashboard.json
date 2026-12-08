@@ -1,0 +1,79 @@
+{
+  "title": "Autonomous Sports Commentary Dashboard",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Commentary Events",
+      "targets": [
+        {"expr": "commentary_events_total"}
+      ],
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "Viewer Questions",
+      "targets": [
+        {"expr": "viewer_questions_total"}
+      ],
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "Replay Deliveries",
+      "targets": [
+        {"expr": "replay_deliveries_total"}
+      ],
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "Agent Errors",
+      "targets": [
+        {"expr": "agent_errors_total"}
+      ],
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0}
+    },
+    {
+      "type": "graph",
+      "title": "Average Commentary Latency",
+      "targets": [
+        {"expr": "commentary_generation_seconds_sum / commentary_generation_seconds_count"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 6}
+    },
+    {
+      "type": "graph",
+      "title": "Average TTS Latency",
+      "targets": [
+        {"expr": "tts_generation_seconds_sum / tts_generation_seconds_count"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 6}
+    },
+    {
+      "type": "stat",
+      "title": "Active Matches",
+      "targets": [
+        {"expr": "active_matches"}
+      ],
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 14}
+    },
+    {
+      "type": "gauge",
+      "title": "System Error Rate",
+      "targets": [
+        {"expr": "rate(agent_errors_total[5m])"}
+      ],
+      "gridPos": {"h": 6, "w": 8, "x": 8, "y": 14}
+    },
+    {
+      "type": "graph",
+      "title": "Questions per Minute",
+      "targets": [
+        {"expr": "rate(viewer_questions_total[1m]) * 60"}
+      ],
+      "gridPos": {"h": 6, "w": 8, "x": 16, "y": 14}
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 2
+}

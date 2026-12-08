@@ -1,0 +1,24 @@
+groups:
+  - name: sports-commentary-alerts
+    rules:
+      - alert: HighAgentErrorRate
+        expr: rate(agent_errors_total[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Sports commentary agent error rate is high"
+      - alert: HighCommentaryLatency
+        expr: commentary_generation_seconds_sum / commentary_generation_seconds_count > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Commentary latency exceeded 5 seconds"
+      - alert: HighTTSLatency
+        expr: tts_generation_seconds_sum / tts_generation_seconds_count > 6
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TTS latency exceeded 6 seconds"

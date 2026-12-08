@@ -4,15 +4,18 @@ import random
 from typing import Any
 
 import requests
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
 
 
 def _call_llm_commentary(event: dict[str, Any], style: str = "exciting") -> str | None:
-    """Try to call an OpenAI-compatible LLM endpoint if configured; otherwise return None."""
+    """Call an OpenAI-compatible endpoint; Ollama works when no API key is set."""
     base_url = os.getenv("LLM_BASE_URL")
-    api_key = os.getenv("LLM_API_KEY")
-    model = os.getenv("LLM_MODEL", "qwen3-32b")
+    api_key = os.getenv("LLM_API_KEY", "").strip()
+    model = os.getenv("LLM_MODEL", "llama3.1:latest")
 
-    if not base_url or not api_key:
+    if not base_url:
         return None
 
     try:
@@ -25,7 +28,9 @@ def _call_llm_commentary(event: dict[str, Any], style: str = "exciting") -> str 
             "temperature": 0.7,
             "max_tokens": 150,
         }
-        headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json"}
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
         response = requests.post(f"{base_url.rstrip('/')}/chat/completions", json=payload, headers=headers, timeout=20)
         response.raise_for_status()
         data = response.json()
